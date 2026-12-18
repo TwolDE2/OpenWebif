@@ -152,13 +152,7 @@ def getJsonFromConfig(cnf):
 			"limits": (cnf.limits[0][0], cnf.limits[0][1])
 		}
 
-	elif cnf.__class__.__name__ == "ConfigPassword":  # Write only, the value is never sent.
-		return {
-			"result": True,
-			"type": "password",
-			"isset": bool(cnf.value)
-		}
-	elif cnf.__class__.__name__ in ("ConfigText", "ConfigDirectory"):
+	elif cnf.__class__.__name__ == "ConfigText":
 		return {
 			"result": True,
 			"type": "text",
@@ -235,13 +229,6 @@ def saveConfig(path, value, save):
 			"result": False
 		}
 
-	if cnf.__class__.__name__ == "ConfigPassword":  # Keep the keys, never send a password back.
-		return {
-			"result": True,
-			"value": "",
-			"oldValue": "",
-			"saved": ""
-		}
 	return {
 		"result": True,
 		"value": cnf.value,
